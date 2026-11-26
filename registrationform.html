@@ -1,0 +1,106 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Student Registration Form</title>
+
+    <style>
+        body {
+            font-family: Arial;
+            background-color: lightgray;
+        }
+
+        .container {
+            background-color: white;
+            width: 350px;
+            padding: 20px;
+            margin: 50px auto;
+            border-radius: 10px;
+        }
+
+        h2 {
+            text-align: center;
+        }
+
+        input {
+            width: 100%;
+            padding: 8px;
+            margin: 8px 0;
+            box-sizing: border-box;
+        }
+
+        button {
+            width: 100%;
+            padding: 10px;
+            margin-top: 10px;
+            color: white;
+            border: none;
+        }
+
+        #registerBtn {
+            background-color: green;
+        }
+
+        #clearBtn {
+            background-color: red;
+        }
+
+        #message {
+            color: green;
+            text-align: center;
+            display: none;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h2>Student Registration Form</h2>
+
+    <form id="myform">
+
+        First Name:
+        <input type="text" required>
+
+        Last Name:
+        <input type="text" required>
+
+        Phone Number:
+        <input type="tel" pattern="[0-9]{10}" required>
+
+        Gmail:
+        <input type="email" required>
+
+        Roll Number:
+        <input type="text" required>
+
+        Alternate Phone Number:
+        <input type="tel" pattern="[0-9]{10}">
+
+        <button type="submit" id="registerBtn">Register</button>
+
+        <button type="reset" id="clearBtn">Clear</button>
+
+    </form>
+
+    <p id="message">Thank you for registering!</p>
+
+</div>
+
+<script>
+
+    document.getElementById("myform").onsubmit = function(event) {
+        event.preventDefault();
+        document.getElementById("message").style.display = "block";
+    };
+
+    document.getElementById("myform").onreset = function() {
+        document.getElementById("message").style.display = "none";
+    };
+
+</script>
+
+</body>
+</html>
